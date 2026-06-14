@@ -7,14 +7,16 @@ const admin    = require('firebase-admin');
 const app = express();
 
 const ALLOWED_ORIGINS = [
-  process.env.FRONTEND_URL,
+  'https://jsplendingapp.web.app',
+  'https://jsplendingapp.firebaseapp.com',
   'http://localhost:5173',
   'http://localhost:3000',
+  process.env.FRONTEND_URL,
 ].filter(Boolean);
 
 app.use(cors({
   origin: (origin, cb) => {
-    // allow requests with no origin (Postman, curl, server-to-server)
+    // allow requests with no origin (Postman, curl, mobile apps)
     if (!origin || ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
     cb(new Error(`CORS blocked: ${origin}`));
   },
