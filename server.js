@@ -52,7 +52,7 @@ app.post('/api/create-checkout', async (req, res) => {
     const { data } = await pmRequest('post', '/checkout_sessions', {
       data: {
         attributes: {
-          payment_method_types: ['gcash', 'paymaya', 'card', 'qrph'],
+          payment_method_types: ['gcash', 'paymaya', 'card'],
           line_items: [{
             name:        'Loan Payment — JSP Lending',
             description: `Borrower: ${borrowerName || 'N/A'}`,
