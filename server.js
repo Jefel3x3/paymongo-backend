@@ -48,6 +48,7 @@ function pmRequest(method, path, data) {
 
 // ── Routes ────────────────────────────────────────────────────────────────────
 
+app.get('/', (_, res) => res.json({ status: 'ok', service: 'JSP Lending PayMongo Backend' }));
 app.get('/health', (_, res) => res.json({ status: 'ok' }));
 
 // POST /api/create-checkout
